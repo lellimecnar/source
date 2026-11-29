@@ -11,6 +11,9 @@ export default defineConfig({
 	esbuild: { jsx: 'automatic' },
 	test: {
 		...base.test,
+		// Node 25+ ships its own `localStorage` global (undefined without
+		// --localstorage-file), which hides happy-dom's. vitest-dev/vitest#8757
+		execArgv: ['--no-experimental-webstorage'],
 		setupFiles: [
 			...(base.test?.setupFiles ?? []),
 			new URL('./vitest.setup.ts', import.meta.url).pathname,
