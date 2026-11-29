@@ -2,7 +2,7 @@ name: Lighthouse CI
 
 on:
   pull_request:
-    branches: [master, main]
+    branches: [master, main, 'redesign/**']
     paths:
       - 'web/**'
       - 'packages/ui/**'
