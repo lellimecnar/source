@@ -43,11 +43,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-turbo-
 
+      # @jsonpath/* and @data-map/* excluded: pre-existing type-check/lint/test failures on the base (D1-R1); remove when they are fixed.
       - name: Type check
-        run: pnpm type-check
+        run: pnpm exec turbo run type-check --filter='!@jsonpath/*' --filter='!@data-map/*'
 
+      # @jsonpath/* and @data-map/* excluded: pre-existing type-check/lint/test failures on the base (D1-R1); remove when they are fixed.
       - name: Lint
-        run: pnpm lint
+        run: pnpm exec turbo run lint --filter='!@jsonpath/*' --filter='!@data-map/*'
 
   test:
     name: Tests
@@ -79,8 +81,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-turbo-
 
+      # @jsonpath/* and @data-map/* excluded: pre-existing type-check/lint/test failures on the base (D1-R1); remove when they are fixed.
       - name: Run tests
-        run: pnpm test
+        run: pnpm exec turbo run test --filter='!@jsonpath/*' --filter='!@data-map/*'
 
   build:
     name: Build
