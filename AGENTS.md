@@ -164,6 +164,8 @@ pnpm ui dev
 pnpm ui ui
 ```
 
+`pnpm <workspace> <task>` goes through Turborepo and only works for tasks defined in `turbo.json`. If turbo reports `Could not find task`, run the package script directly: `pnpm --filter <workspace> <script>` (for example `pnpm --filter miller.pub start`). See `web/miller.pub/AGENTS.md` for miller.pub specifics (tests, standalone output, deploy).
+
 **Card Stack (Testing):**
 
 - Use `#tool:execute/runTests` (preferred) and target test files under `packages/card-stack/*/src/**/*.spec.ts`.
@@ -215,6 +217,15 @@ pnpm ui ui
 3.  **Linting**: Run `pnpm lint` to verify code style.
 4.  **Type Check**: Run `pnpm type-check` to ensure no TypeScript errors.
 5.  **Documentation**: Update relevant blueprints or `AGENTS.md` if architectural changes are made.
+
+### Commits, hooks and CI
+
+- **Commit messages:** Conventional Commits with a scope, e.g. `feat(miller.pub): add resume section`, `fix(ui): correct button focus ring`.
+- **Commit hooks:** `.husky/pre-commit` runs a gitleaks secret scan on staged files, then `lint-staged` (prettier). Run `pnpm install` first in a fresh clone or worktree, otherwise `lint-staged` is missing. Never bypass hooks with `--no-verify`.
+- **Changesets:** `.changeset/` entries are for published packages only; the sites (`web/*`) do not need one.
+- **Shared UI:** put a component in `packages/ui` only when another app reuses it; site-specific components stay in the app (for miller.pub, `web/miller.pub/src/components`).
+- **CI:** the gates are defined in `.github/workflows/` (triggers, jobs, branch filters) and `lighthouserc.js` (Lighthouse thresholds). Keep every job green; if a job already fails on `master`, say so in the PR.
+- **Generated files:** builds rewrite `web/miller.pub/tsconfig.tsbuildinfo`; do not commit it unless the TypeScript config changed.
 
 ## 9. Troubleshooting
 
