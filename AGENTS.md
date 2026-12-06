@@ -229,3 +229,13 @@ pnpm ui ui
 **Issue: "Module not found" for workspace packages.**
 
 - **Fix**: Verify `pnpm-workspace.yaml` includes the package path and that `package.json` name matches the import.
+
+## Agent skills
+
+### Issue tracker
+
+Tickets are cards on the project's Hermes Kanban board; specs and decision records stay in the repo. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` (created lazily) and `docs/adr/`. See `docs/agents/domain.md`.
