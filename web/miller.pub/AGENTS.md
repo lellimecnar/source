@@ -26,7 +26,7 @@ src/
 │   │   ├── math-bot/
 │   │   ├── ohuhu-swatches/
 │   │   └── pokemasher/
-│   └── resume/            # Resume page
+│   └── resume/            # Resume page (content in _data.tsx)
 ├── components/            # Shared React components
 │   ├── link/             # Custom link component
 │   └── site-header/      # Site header/navigation
@@ -44,15 +44,24 @@ pnpm miller.pub dev
 # Build for production
 pnpm miller.pub build
 
-# Start production server
-pnpm miller.pub start
-
 # Lint code
 pnpm miller.pub lint
 
 # Type-check
 pnpm miller.pub type-check
+
+# Run tests (vitest)
+pnpm miller.pub test
+
+# Start the production server (after a build)
+pnpm --filter miller.pub start
 ```
+
+`pnpm miller.pub <task>` runs through Turborepo, so it only works for tasks defined in the root `turbo.json` (`dev`, `build`, `lint`, `type-check`, `test`, ...). For any other package script (for example `start`), turbo reports `Could not find task`; run the script directly with `pnpm --filter miller.pub <script>`.
+
+`next.config.js` sets `output: 'standalone'`, so `next start` (and therefore `pnpm --filter miller.pub start`) prints a warning. The standalone server is `node .next/standalone/server.js`.
+
+Builds rewrite `tsconfig.tsbuildinfo` in this package. Do not commit changes to it unless the TypeScript config changed.
 
 ## Dependencies
 
@@ -87,7 +96,10 @@ pnpm miller.pub type-check
 - `app/layout.tsx` is the root layout
 - `app/page.tsx` is the home page
 - Project pages are in `app/projects/[project-name]/`
-- Resume page is at `app/resume/`
+- Resume page is at `app/resume/`; its content lives in the data file `app/resume/_data.tsx`, so edit résumé content there rather than in `page.tsx`
+- Site navigation and links are defined in `src/config/site.ts`; fonts in `src/config/fonts.ts`; the header is `src/components/site-header`
+- Routes are folders under `src/app/` (`ls -R src/app` is the source of truth if the tree above is out of date)
+- Site-specific components stay in `src/components`; move a visual piece into `packages/ui` only when another app reuses it
 
 ### Component Organization
 
@@ -128,7 +140,8 @@ import '@lellimecnar/ui/global.css';
 ## Build & Deployment
 
 - Build output goes to `.next/` directory
-- Dockerfile is included for containerized deployment
+- Production deploys through Vercel's Git integration: `master` is production at https://www.miller.pub (the apex domain redirects to www), and every pushed branch gets a preview deployment. Merging to `master` therefore deploys.
+- The `Dockerfile` in this package is for optional containerized builds (it relies on `output: 'standalone'`); it is not the production deploy path.
 - Public assets are in `public/` directory
 
 ## Notes
